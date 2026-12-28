@@ -1,4 +1,4 @@
-# B站笔记 · dsh-course-notes v0.1.1
+# B站笔记 · dsh-course-notes v0.1.2
 
 在 DSH 中持续观察前台浏览器：打开 B 站课程视频后，先用「元数据预筛 + 开场讲解复核」判断是否为值得整理的课程，通过后才抓取完整讲解、弹幕与评论，按学科生成单视频知识笔记：本地保存一份单科（单视频）Word，同时通过内置的 FlowUs 官方 MCP 客户端写入 FlowUs 的「B站课程笔记」目录（每个视频一个页面）。同一视频不会重复处理，生成后会投递到一个新的 DSH 对话。
 
@@ -15,6 +15,13 @@
 2. 确认 FlowUs 中存在目录页面「B站课程笔记」（已在 FlowUs 创建好；标题可通过 `flowusRootTitle` 配置）。插件只查找它，不会重复创建根目录。
 3. 打开开关（默认开启）后，用 Chrome / Edge 等受支持的浏览器播放标准 B 站视频页。当前台视频稳定两个观察周期后进入处理。
 4. 设置页可查看状态、暂停/恢复、立即检查、重试失败任务和重新授权 FlowUs。对话里可用 `video_notes_status` 和 `video_notes_check`（只额外观察一次，仍遵守去重与退避；可传指定 `url`）。
+
+## 版本与更新提示（v0.1.2）
+
+- 设置页「B站笔记」显示当前版本号，并提供「检查更新」按钮。
+- 插件启动约 4 秒后自动检查一次 GitHub `xuleo1126/dsh-course-notes` 的 `main/package.json` 版本，之后默认每 6 小时检查一次（`updateCheckIntervalMs` 可配置）；若远程版本高于本机，会在设置页和 `video_notes_status` 中提示「发现新版本」并给出仓库链接。
+- 优先读取公开的 `raw.githubusercontent.com` 清单；若仓库为私有（当前即是）或公开源不可用，则回退为用本机 Git 凭据执行 `git fetch origin main` 并读取 `FETCH_HEAD:package.json`，不读取、不打印、不保存任何令牌。回退模式要求插件目录保留 `.git`、配置了 `origin` 且本机 Git 凭据可用（`GIT_TERMINAL_PROMPT=0` 防止卡在交互登录）。
+- 插件只提示更新，不会自动下载或安装；更新方式：在插件目录执行 `git pull` 后重启 DSH，或重新下载最新版。检查失败只会在设置页显示原因，不影响笔记功能。
 
 ## 课程判断（v0.1.1 方案 C）
 

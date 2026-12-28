@@ -49,8 +49,10 @@ window.__ModuleLoader__.load({
       const flLogin = fl.login || {};
       const flWaiting = flLogin.status === 'waiting';
       const flOk = !!fl.authorized;
+      const up = state.update || {};
+      const ver = state.version || up.currentVersion || '';
       return h('div', { style: S.page },
-        h('div', { style: S.between }, h('div', null, h('h1', { style: S.h1 }, 'B站笔记'), h('p', { style: S.sub }, 'B站笔记在后台观察前台 B 站视频；先用开场讲解复核是否课程，通过后自动整理并写入 FlowUs，同一视频保持静默。')), h(Icon, { size: 28 })),
+        h('div', { style: S.between }, h('div', null, h('div', { style: S.row }, h('h1', { style: S.h1 }, 'B站笔记'), h('span', { style: S.pill() }, ver ? 'v' + ver : '')), h('p', { style: S.sub }, 'B站笔记在后台观察前台 B 站视频；先用开场讲解复核是否课程，通过后自动整理并写入 FlowUs，同一视频保持静默。')), h(Icon, { size: 28 })),
         error ? h('div', { style: { ...S.card, ...S.err } }, error) : null,
         h('div', { style: S.card },
           h('div', { style: S.between }, h('div', { style: S.row }, h('span', { style: S.pill(state.enabled ? 'var(--dsw-alias-state-success-primary)' : 'var(--dsw-alias-label-tertiary)') }, state.enabled ? '观察中' : '已暂停'), state.running ? h('span', { style: S.muted }, '正在整理…') : null),
@@ -68,6 +70,16 @@ window.__ModuleLoader__.load({
           flWaiting ? h('div', { style: { ...S.muted, marginTop: 6 } }, flLogin.authorizationUrl ? h('span', null, '若浏览器未自动弹出，请手动打开：', h('a', { href: flLogin.authorizationUrl, target: '_blank', rel: 'noreferrer', style: { color: 'var(--dsw-alias-state-business-primary)', overflowWrap: 'anywhere' } }, flLogin.authorizationUrl)) : '正在准备浏览器授权……') : null,
           h('div', { style: { ...S.row, marginTop: 10 } }, h('button', { style: { ...S.btn, ...(flOk ? {} : S.primary) }, disabled: !!busy || flWaiting, onClick: () => run('flowus-login', '/flowus/login', {}) }, flWaiting ? '等待授权中…' : flOk ? '重新授权 FlowUs' : '连接 FlowUs')),
           (flLogin.status === 'authorized' && flLogin.finishedAt && Date.now() - flLogin.finishedAt < 60000) ? h('span', { style: { ...S.muted, color: 'var(--dsw-alias-state-success-primary)' } }, '授权成功') : null),
+        h('div', { style: S.card },
+          h('div', { style: S.between }, h('div', { style: S.row }, h('strong', null, '版本与更新'), h('span', { style: S.pill(up.hasUpdate ? 'var(--dsw-alias-state-warn-primary)' : null) }, ver ? '当前 v' + ver : '')),
+            h('button', { style: S.btn, disabled: !!busy, onClick: () => run('check-update', '/check-update', {}) }, busy === 'check-update' ? '检查中…' : '检查更新')),
+          up.hasUpdate ? h('div', { style: { marginTop: 8 } },
+            h('div', { style: { fontWeight: 600, color: 'var(--dsw-alias-state-warn-primary)' } }, '发现新版本 v' + up.latestVersion),
+            h('div', { style: { ...S.muted, marginTop: 4 } }, '在插件目录执行 git pull 后重启 DSH，或从 GitHub 重新下载最新版。'),
+            h('div', { style: { marginTop: 4 } }, h('a', { href: up.url, target: '_blank', rel: 'noreferrer', style: { color: 'var(--dsw-alias-state-business-primary)' } }, '查看 GitHub 仓库 ↗'))) : null,
+          up.error ? h('div', { style: { ...S.muted, ...S.err, marginTop: 6 } }, up.error) : null,
+          (!up.hasUpdate && !up.error && up.checkedAt) ? h('div', { style: { ...S.muted, marginTop: 6 } }, '已是最新版本（检查于 ' + new Date(up.checkedAt).toLocaleString('zh-CN', { hour12: false }) + '）') : null,
+          !up.checkedAt ? h('div', { style: { ...S.muted, marginTop: 6 } }, '尚未检查更新；插件启动后会自动检查 GitHub 上的最新版本。') : null),
         state.subjects.length ? h('div', { style: S.card }, h('strong', null, '学科'), h('div', { style: S.row, marginTop: 10 }, state.subjects.map((s) => h('span', { key: s.id, style: S.pill() }, `${s.name} · ${s.lessons} 节`)))) : null,
         h('div', { style: S.card }, h('div', { style: S.muted }, '本地输出目录（仅单视频 Word）'), h('div', { style: { fontFamily: 'var(--dsw-alias-font-mono)', fontSize: 12, overflowWrap: 'anywhere', marginTop: 4 } }, state.outputDir || ''), h('p', { style: { ...S.muted, marginBottom: 0 } }, '路径：单科笔记（单视频）/<BV号>-p<分P>/知识笔记.docx；笔记正文同时保存到 FlowUs，投递会在新对话中放入本地 Word 文件卡片。'))
       )

@@ -1,6 +1,6 @@
 {
   "name": "dsh-course-notes",
-  "version": "0.1.1",
+  "version": "0.1.2",
   "private": true,
   "type": "module",
   "description": "B站笔记：检测前台 B 站课程视频，判断是否课程后生成单视频 Word 知识笔记并写入 FlowUs，投递到新会话。",

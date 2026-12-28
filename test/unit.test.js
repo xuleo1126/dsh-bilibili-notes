@@ -10,6 +10,7 @@ import { parseModelJson, classifyCourse, summarizeCourse, prefilterMetadata } fr
 import { renderNoteMarkdown, FlowusPublisher } from '../lib/flowus-notes.js'
 import { noteRel, DocBuilder } from '../lib/docs.js'
 import { makePkce } from '../lib/flowus-auth.js'
+import { UpdateChecker, compareVersions, parseVersion } from '../lib/update-check.js'
 
 const url1 = 'https://www.bilibili.com/video/BV1REx46NEc4/?spm_id_from=333.1&p=1'
 const url2 = 'https://www.bilibili.com/video/BV1REx46NEc4/?p=2'
@@ -199,4 +200,35 @@ test('OAuth PKCE helper produces verifier and S256 challenge', () => {
   const a = makePkce(), b = makePkce()
   assert.ok(a.verifier.length >= 40); assert.notEqual(a.verifier, b.verifier); assert.notEqual(a.challenge, b.challenge)
   assert.match(a.challenge, /^[A-Za-z0-9_-]{43}$/)
+})
+
+test('GitHub update check compares versions and caches until forced', async () => {
+  assert.deepEqual(parseVersion('v0.1.2'), [0, 1, 2])
+  assert.deepEqual(parseVersion('1.2.3-beta'), [1, 2, 3])
+  assert.equal(parseVersion('not-a-version'), null)
+  assert.equal(compareVersions('0.1.3', '0.1.2'), 1)
+  assert.equal(compareVersions('0.1.2', '0.1.2'), 0)
+  assert.equal(compareVersions('0.1.1', '0.1.2'), -1)
+  let fetches = 0
+  const checker = new UpdateChecker({
+    currentVersion: '0.1.2', repo: 'xuleo1126/dsh-course-notes',
+    fetchImpl: async (url) => { fetches++; assert.ok(url.startsWith('https://raw.githubusercontent.com/xuleo1126/dsh-course-notes/main/package.json')); return { ok: true, json: async () => ({ version: '0.1.3' }) } },
+  })
+  const a = await checker.check()
+  assert.equal(a.hasUpdate, true); assert.equal(a.latestVersion, '0.1.3'); assert.equal(a.currentVersion, '0.1.2'); assert.equal(a.url, 'https://github.com/xuleo1126/dsh-course-notes')
+  const b = await checker.check()
+  assert.equal(fetches, 1); assert.equal(b.hasUpdate, true)
+  const c = await checker.check({ force: true })
+  assert.equal(fetches, 2); assert.equal(c.hasUpdate, true)
+  const same = new UpdateChecker({ currentVersion: '0.1.3', fetchImpl: async () => ({ ok: true, json: async () => ({ version: '0.1.3' }) }) })
+  assert.equal((await same.check()).hasUpdate, false)
+  const failing = new UpdateChecker({ currentVersion: '0.1.2', fetchImpl: async () => { throw new Error('offline') }, gitLatestImpl: async () => { throw new Error('git unavailable') } })
+  const f = await failing.check()
+  assert.equal(f.hasUpdate, false); assert.match(f.error, /检查更新失败/)
+  const viaGit = new UpdateChecker({
+    currentVersion: '0.1.2', fetchImpl: async () => ({ ok: false, status: 404 }),
+    gitLatestImpl: async () => '0.1.4',
+  })
+  const g = await viaGit.check()
+  assert.equal(g.hasUpdate, true); assert.equal(g.latestVersion, '0.1.4'); assert.equal(g.source, 'git'); assert.equal(g.error, '')
 })
