@@ -96,7 +96,7 @@ def source_line(doc, url):
 
 def render_note(spec):
     doc = Document(); setup(doc)
-    eyebrow(doc, '随堂记  /  单节知识笔记')
+    eyebrow(doc, 'B站笔记  /  单视频知识笔记')
     doc.add_heading(spec['title'], level=0)
     small(doc, spec.get('subtitle', ''))
     meta_table(doc, spec.get('meta', []))
@@ -131,7 +131,7 @@ def render_note(spec):
 
 def render_handbook(spec):
     doc = Document(); setup(doc)
-    eyebrow(doc, '随堂记  /  学科学习手册')
+    eyebrow(doc, 'B站笔记  /  学科学习手册')
     doc.add_heading(spec['subject'] + ' · 学习手册', level=0)
     small(doc, f"{len(spec['lessons'])} 节课程  ·  更新于 {spec.get('updatedAt','')}")
     doc.add_heading('学科知识地图', level=1)
@@ -154,7 +154,7 @@ def render_handbook(spec):
 
 def render_overview(spec):
     doc = Document(); setup(doc)
-    eyebrow(doc, '随堂记  /  课程知识地图')
+    eyebrow(doc, 'B站笔记  /  课程知识地图')
     doc.add_heading('课程知识地图', level=0)
     small(doc, f"{spec.get('subjectCount', 0)} 个学科  ·  {spec.get('lessonCount', 0)} 节课程  ·  更新于 {spec.get('updatedAt','')}")
     doc.add_heading('学科总览', level=1)

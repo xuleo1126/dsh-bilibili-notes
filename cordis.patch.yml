@@ -7,6 +7,10 @@
         pollIntervalMs: 8000
         stablePolls: 2
         autoDeliver: true
+        flowusEnabled: true
+        flowusRootTitle: 'B站课程笔记'
+        screeningSeconds: 300
+        minClassifyConfidence: 0.6
         asrPython: 'C:\Users\leoxu\.dsh\dsh-runtimes\dsh-primary-runtime\dependencies\python\python.exe'
 - id: dsh-video-coursemap
   disabled: true

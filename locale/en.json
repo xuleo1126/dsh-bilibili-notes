@@ -1,7 +1,7 @@
 {
   "meta": {
-    "title": "Course Notes",
-    "description": "Detects Bilibili course videos, files summaries into subject handbooks, and delivers Word notes to a new conversation.",
+    "title": "B站笔记",
+    "description": "Detects Bilibili course videos, generates a single-video Word note, publishes it to FlowUs, and delivers it to a new conversation.",
     "detail": "docs/DETAIL.md"
   }
 }

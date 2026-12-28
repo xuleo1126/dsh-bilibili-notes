@@ -1,9 +1,9 @@
 {
   "name": "dsh-course-notes",
-  "version": "0.1.0",
+  "version": "0.1.1",
   "private": true,
   "type": "module",
-  "description": "随堂记：检测前台 B 站课程视频，按学科生成 Word 知识笔记，并投递到新会话。",
+  "description": "B站笔记：检测前台 B 站课程视频，判断是否课程后生成单视频 Word 知识笔记并写入 FlowUs，投递到新会话。",
   "dependencies": {
     "@escapekarma49/dsh-memory-evolve": "0.11.1"
   },
