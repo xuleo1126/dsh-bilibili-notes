@@ -1,0 +1,7 @@
+{
+  "meta": {
+    "title": "Course Notes",
+    "description": "Detects Bilibili course videos, files summaries into subject handbooks, and delivers Word notes to a new conversation.",
+    "detail": "docs/DETAIL.md"
+  }
+}

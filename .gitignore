@@ -1,0 +1,25 @@
+# 依赖与本机工具链
+node_modules/
+.pnpm-store/
+.venv/
+venv/
+.deps/
+
+# Python 缓存
+__pycache__/
+*.py[cod]
+
+# 本地密钥与环境配置
+.env
+.env.*
+!.env.example
+*.pem
+*.key
+*.secret.*
+
+# 运行状态、生成结果与日志
+.course-notes/
+课程笔记/
+*.log
+*.tmp
+coverage/

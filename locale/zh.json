@@ -1,0 +1,7 @@
+{
+  "meta": {
+    "title": "随堂记",
+    "description": "自动识别前台 B 站课程，按学科更新知识地图与学习手册，并把 Word 笔记投递到新会话。",
+    "detail": "docs/DETAIL.md"
+  }
+}
