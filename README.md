@@ -2,6 +2,12 @@
 
 在 DSH 中持续观察前台浏览器：打开 B 站课程视频后，自动整理可获得的讲解、简介、弹幕和评论，按学科写入 Word 知识笔记与学习手册，并经 `dsh-memory-evolve` 投递到一个新的 DSH 对话。同一视频不会重复处理。
 
+## 依赖插件
+
+随堂记不打包依赖插件，需要先在同一个 DSH profile 中安装并启用 `@escapekarma49/dsh-memory-evolve`。`package.json` 固定声明依赖版本 `0.11.1`：随堂记复用该版本 `lib/session-orch.js` 提供的 `SessionOrch` 与 `SessionOrchStore` 来创建新会话并投递笔记。未安装依赖时，自动投递阶段会失败并提示「找不到 dsh-memory-evolve 的会话编排模块」。
+
+还要保留 `cordis.patch.yml` 中对 `dsh-memory-evolve` 的配置（`sessionEnabled: true`）。`dsh-video-coursemap` 只是设计思路的参考来源，不是运行依赖；配置中禁用它的观察器，是为了在它已安装时避免与随堂记重复处理同一课程。
+
 ## 使用
 
 安装该本地 bundle 后，在 DSH「设置 → 视频课程笔记」查看状态和暂停/恢复；在设置页打开开关（默认开启）后，用 Chrome / Edge 等受支持的浏览器播放 B 站视频。当前台视频页持续稳定两个观察周期，后台开始整理。
@@ -15,7 +21,7 @@
 - `课程总览.docx`：学科总览；
 - `.course-notes/`：内部状态、证据快照、运行日志。
 
-所需配置在 `cordis.patch.yml`。默认只识别 `bilibili.com/video/BV…` 标准视频页，前台浏览器标签页；多 P 用 URL 的 `p` 参数区分。首版不处理直播、番剧、B 站课堂或后台标签播放。
+所需配置在 `cordis.patch.yml`（换机器时按本机路径修改）。默认只识别 `bilibili.com/video/BV…` 标准视频页，前台浏览器标签页；多 P 用 URL 的 `p` 参数区分。首版不处理直播、番剧、B 站课堂或后台标签播放。
 
 ## 数据来源与降级
 
