@@ -2,8 +2,6 @@
     - id: dsh-course-notes
       name: 'dsh-course-notes'
       config:
-        workspaceDir: 'I:\DSH project\Video notes'
-        outputDir: 'I:\DSH project\Video notes\课程笔记'
         pollIntervalMs: 8000
         stablePolls: 2
         autoDeliver: true
@@ -11,7 +9,6 @@
         flowusRootTitle: 'B站课程笔记'
         screeningSeconds: 300
         minClassifyConfidence: 0.6
-        asrPython: 'C:\Users\leoxu\.dsh\dsh-runtimes\dsh-primary-runtime\dependencies\python\python.exe'
 - id: dsh-memory-evolve
   config:
     sessionEnabled: true

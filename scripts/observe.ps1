@@ -18,7 +18,10 @@ try {
   $proc = if ($p) { [string]$p.ProcessName } else { '' }
   $result.proc = $proc
   $result.title = if ($p) { [string]$p.MainWindowTitle } else { '' }
-  $supportedProcs = @('chrome','msedge','brave','chromium','vivaldi','opera','360chromex')
+  $supportedProcs = @(
+    'chrome','msedge','edge','chromium','brave','vivaldi','opera','firefox','librewolf','waterfox','yandex','iexplore',
+    '360chrome','360chromex','360se','360browser','qqbrowser','sogouexplorer','maxthon','ucbrowser','quark','夸克'
+  )
   if ($supportedProcs -contains $proc.ToLowerInvariant()) {
     $result.supported = $true
     $root = [System.Windows.Automation.AutomationElement]::FromHandle($h)
