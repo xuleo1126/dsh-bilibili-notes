@@ -7,7 +7,7 @@
 - `@escapekarma49/dsh-memory-evolve` 0.11.1：复用其 `SessionOrch` / `SessionOrchStore` 创建并校验投递会话；需要 `sessionEnabled: true`。未安装时自动投递阶段会失败并提示查找会话编排模块。
 - FlowUs：使用官方托管 MCP 服务 `https://mcp.flowus.cn/message`（OAuth 2.1 浏览器授权），授权与 MCP 客户端已内置在本插件中，**不需要安装 FlowUs CLI、不需要安装 dsh-flowus**。
 - 本地转写依赖系统 Python 的 `faster-whisper==1.2.1`；Word 生成使用 DSH 自带 Python 的 python-docx。
-- `dsh-video-coursemap` 不是运行依赖；配置中禁用其观察器，避免两个观察器重复处理同一课程。
+- `dsh-video-coursemap` 不是运行依赖，也不需要在 profile 中安装；旧版已从插件管理卸载，避免两个观察器重复处理同一课程。
 
 ## 使用
 

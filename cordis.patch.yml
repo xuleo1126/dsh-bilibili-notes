@@ -12,8 +12,6 @@
         screeningSeconds: 300
         minClassifyConfidence: 0.6
         asrPython: 'C:\Users\leoxu\.dsh\dsh-runtimes\dsh-primary-runtime\dependencies\python\python.exe'
-- id: dsh-video-coursemap
-  disabled: true
 - id: dsh-memory-evolve
   config:
     sessionEnabled: true
