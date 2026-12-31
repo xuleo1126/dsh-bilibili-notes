@@ -211,11 +211,11 @@ test('GitHub update check compares versions and caches until forced', async () =
   assert.equal(compareVersions('0.1.1', '0.1.2'), -1)
   let fetches = 0
   const checker = new UpdateChecker({
-    currentVersion: '0.1.2', repo: 'xuleo1126/dsh-course-notes',
-    fetchImpl: async (url) => { fetches++; assert.ok(url.startsWith('https://raw.githubusercontent.com/xuleo1126/dsh-course-notes/main/package.json')); return { ok: true, json: async () => ({ version: '0.1.3' }) } },
+    currentVersion: '0.1.2', repo: 'xuleo1126/dsh-bilibili-notes',
+    fetchImpl: async (url) => { fetches++; assert.ok(url.startsWith('https://raw.githubusercontent.com/xuleo1126/dsh-bilibili-notes/main/package.json')); return { ok: true, json: async () => ({ version: '0.1.3' }) } },
   })
   const a = await checker.check()
-  assert.equal(a.hasUpdate, true); assert.equal(a.latestVersion, '0.1.3'); assert.equal(a.currentVersion, '0.1.2'); assert.equal(a.url, 'https://github.com/xuleo1126/dsh-course-notes')
+  assert.equal(a.hasUpdate, true); assert.equal(a.latestVersion, '0.1.3'); assert.equal(a.currentVersion, '0.1.2'); assert.equal(a.url, 'https://github.com/xuleo1126/dsh-bilibili-notes')
   const b = await checker.check()
   assert.equal(fetches, 1); assert.equal(b.hasUpdate, true)
   const c = await checker.check({ force: true })

@@ -1,13 +1,13 @@
 {
-  "name": "dsh-course-notes",
-  "version": "0.1.3",
+  "name": "dsh-bilibili-notes",
+  "version": "0.1.4",
   "type": "module",
   "description": "B站笔记：检测前台 B 站课程视频，判断是否课程后生成单视频 Word 知识笔记并写入 FlowUs，投递到新会话。",
   "repository": {
     "type": "git",
-    "url": "git+https://github.com/xuleo1126/dsh-course-notes.git"
+    "url": "git+https://github.com/xuleo1126/dsh-bilibili-notes.git"
   },
-  "homepage": "https://github.com/xuleo1126/dsh-course-notes#readme",
+  "homepage": "https://github.com/xuleo1126/dsh-bilibili-notes#readme",
   "dependencies": {
     "@escapekarma49/dsh-memory-evolve": "0.11.1"
   },

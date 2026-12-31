@@ -13,12 +13,12 @@
 ## 2. 打包
 
 ```powershell
-cd "I:\DSH project\Video notes\dsh-course-notes"
+cd <仓库目录>
 node --test test/unit.test.js
 npm pack --pack-destination "I:\DSH project\Video notes\dist"
 ```
 
-产物：`dsh-course-notes-<版本>.tgz`。可用 `tar -tzf <tgz>` 检查内容，确认没有 `.git`、`node_modules`、测试/临时文件。
+产物：`dsh-bilibili-notes-<版本>.tgz`。可用 `tar -tzf <tgz>` 检查内容，确认没有 `.git`、`node_modules`、测试/临时文件。
 
 ## 3. 打 tag 并创建 Release
 
@@ -36,11 +36,11 @@ git push origin v<版本>
 2. 在干净目录用 tgz 安装验证（无需 git）：
    ```powershell
    New-Item -ItemType Directory C:\temp\bn-release-check -Force | Out-Null
-   npm install --prefix C:\temp\bn-release-check --ignore-scripts "https://github.com/xuleo1126/dsh-course-notes/releases/download/v<版本>/dsh-course-notes-<版本>.tgz"
-   Test-Path C:\temp\bn-release-check\node_modules\dsh-course-notes\lib\index.js
+   npm install --prefix C:\temp\bn-release-check --ignore-scripts "https://github.com/xuleo1126/dsh-bilibili-notes/releases/download/v<版本>/dsh-bilibili-notes-<版本>.tgz"
+   Test-Path C:\temp\bn-release-check\node_modules\dsh-bilibili-notes\lib\index.js
    ```
-3. 确认更新检查可读取公开版本：`https://raw.githubusercontent.com/xuleo1126/dsh-course-notes/main/package.json`。
-4. 通知/等待插件市场索引收录；之后可在市场搜索 `B站笔记` / `dsh-course-notes` 免 git 安装。
+3. 确认更新检查可读取公开版本：`https://raw.githubusercontent.com/xuleo1126/dsh-bilibili-notes/main/package.json`。
+4. 通知/等待插件市场索引收录；之后可在市场搜索 `B站笔记` / `dsh-bilibili-notes` 免 git 安装。
 
 ## 5. 常见问题
 

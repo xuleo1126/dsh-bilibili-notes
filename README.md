@@ -1,4 +1,4 @@
-# B站笔记 · dsh-course-notes v0.1.3
+# B站笔记 · dsh-bilibili-notes v0.1.4
 
 在 DSH 中持续观察前台浏览器：打开 B 站课程视频后，先用「元数据预筛 + 开场讲解复核」判断是否为值得整理的课程，通过后才抓取完整讲解、弹幕与评论，按学科生成单视频知识笔记：本地保存一份单科（单视频）Word，同时通过内置的 FlowUs 官方 MCP 客户端写入 FlowUs 的「B站课程笔记」目录（每个视频一个页面）。同一视频不会重复处理，生成后会投递到一个新的 DSH 对话。
 
@@ -9,24 +9,24 @@
 - 本地转写依赖系统 Python 的 `faster-whisper==1.2.1`；Word 生成使用 DSH 自带 Python 的 python-docx。
 - `dsh-video-coursemap` 不是运行依赖，也不需要在 profile 中安装；旧版已从插件管理卸载，避免两个观察器重复处理同一课程。
 
-## 安装（v0.1.3）
+## 安装（v0.1.4）
 
 ### 方式一：GitHub Release `.tgz`（推荐，无需 git / npm）
 
 ```powershell
-dsh plugin --profile desktop add "https://github.com/xuleo1126/dsh-course-notes/releases/download/v0.1.3/dsh-course-notes-0.1.3.tgz"
+dsh plugin --profile desktop add "https://github.com/xuleo1126/dsh-bilibili-notes/releases/download/v0.1.4/dsh-bilibili-notes-0.1.4.tgz"
 ```
 
 也可以从 GitHub 仓库的 Releases 页面下载 `.tgz`，在 DSH 插件管理里选择本地插件/包安装。安装或更新后需要重启 DSH。
 
 ### 方式二：插件市场
 
-在市场搜索 `B站笔记` 或 `dsh-course-notes` 一键安装（市场索引收录后可用）。市场安装同样走 Release `.tgz`，不需要本机安装 git。
+在市场搜索 `B站笔记` 或 `dsh-bilibili-notes` 一键安装（市场索引收录后可用）。市场安装同样走 Release `.tgz`，不需要本机安装 git。
 
 ### 方式三：GitHub 源码（需要本机有 git）
 
 ```powershell
-dsh plugin --profile desktop add github:xuleo1126/dsh-course-notes
+dsh plugin --profile desktop add github:xuleo1126/dsh-bilibili-notes
 ```
 
 这种方式才能在插件目录用 `git pull` 更新源码；用 tgz/市场安装时，更新请重新安装新版本包。
@@ -36,7 +36,7 @@ dsh plugin --profile desktop add github:xuleo1126/dsh-course-notes
 插件包不再包含任何机器绝对路径。请在当前 profile 的 `cordis.patch.yml`（Windows 默认 `%USERPROFILE%\.dsh\profiles\desktop\cordis.patch.yml`）末尾加入：
 
 ```yaml
-- id: dsh-course-notes
+- id: dsh-bilibili-notes
   config:
     workspaceDir: 'D:\Study\Video notes'
     outputDir: 'D:\Study\Video notes\课程笔记'
@@ -45,7 +45,7 @@ dsh plugin --profile desktop add github:xuleo1126/dsh-course-notes
 
 - `workspaceDir`：你的工作区；`outputDir`：笔记输出目录（`课程笔记`）。
 - `asrPython`：本机装有 `faster-whisper` 的 Python 路径或命令名；DSH 自带 Python 也行（`C:\Users\你\.dsh\dsh-runtimes\...\python\python.exe`）。
-- profile patch 的 `config` 会整体替换 bundle 行的 `config`（不是深合并），但未填写的字段由插件默认值补齐，所以一般只写上面几项即可。若 profile 里已有 `- id: dsh-course-notes`，请合并到该条目而不是重复插入。
+- profile patch 的 `config` 会整体替换 bundle 行的 `config`（不是深合并），但未填写的字段由插件默认值补齐，所以一般只写上面几项即可。若 profile 里已有 `- id: dsh-bilibili-notes`，请合并到该条目而不是重复插入。
 - 其它可选配置：`pollIntervalMs`（默认 8000）、`stablePolls`（默认 2）、`minClassifyConfidence`（默认 0.6）、`screeningSeconds`（默认 300）、`flowusEnabled`（默认 true）、`flowusRootTitle`（默认 `B站课程笔记`）、`updateCheck`（默认 true）。
 
 ## 使用
@@ -58,7 +58,7 @@ dsh plugin --profile desktop add github:xuleo1126/dsh-course-notes
 ## 版本与更新提示（v0.1.2 起）
 
 - 设置页「B站笔记」显示当前版本号，并提供「检查更新」按钮。
-- 插件启动约 4 秒后自动检查一次 GitHub `xuleo1126/dsh-course-notes` 的 `main/package.json` 版本，之后默认每 6 小时检查一次（`updateCheckIntervalMs` 可配置）；若远程版本高于本机，会在设置页和 `video_notes_status` 中提示「发现新版本」并给出仓库链接。
+- 插件启动约 4 秒后自动检查一次 GitHub `xuleo1126/dsh-bilibili-notes` 的 `main/package.json` 版本，之后默认每 6 小时检查一次（`updateCheckIntervalMs` 可配置）；若远程版本高于本机，会在设置页和 `video_notes_status` 中提示「发现新版本」并给出仓库链接。
 - 优先读取公开的 `raw.githubusercontent.com` 清单；若公开源不可用（例如仓库被设为私有或网络受限），则回退为用本机 Git 凭据执行 `git fetch origin main` 并读取 `FETCH_HEAD:package.json`，不读取、不打印、不保存任何令牌。回退模式要求插件目录保留 `.git`、配置了 `origin` 且本机 Git 凭据可用（`GIT_TERMINAL_PROMPT=0` 防止卡在交互登录）。
 - 插件只提示更新，不会自动下载或安装；源码安装的可 `git pull` 后重启 DSH，tgz/市场安装的请从 Releases 下载最新 `.tgz` 重新安装后重启 DSH。检查失败只会在设置页显示原因，不影响笔记功能。
 
@@ -112,9 +112,9 @@ B站课程笔记
 | `ERR_PNPM_GIT_RESOLVE_FAILED` / `git` 不是内部或外部命令 | 用了 `github:` 安装但本机没有 git 或在 PATH 中 | 改用方式一的 Release `.tgz` URL，或在插件管理中安装本地 tgz |
 | 装完看不到「设置 → B站笔记」或两个工具 | DSH 对插件模块有缓存，未重启 | 完全退出 DSH 后重启，刷新页面 |
 | 设置页提示 FlowUs 未授权 | 新电脑还没授权，或令牌过期 | 点击「连接 FlowUs」完成浏览器 OAuth 授权；令牌只保存在本机 |
-| 笔记生成到错误目录或找不到模型/转写 | profile 未配置 `workspaceDir` / `outputDir` / `asrPython` | 按上面「配置」在 profile `cordis.patch.yml` 添加 `- id: dsh-course-notes` 的 config |
+| 笔记生成到错误目录或找不到模型/转写 | profile 未配置 `workspaceDir` / `outputDir` / `asrPython` | 按上面「配置」在 profile `cordis.patch.yml` 添加 `- id: dsh-bilibili-notes` 的 config |
 | Word 生成失败（python-docx） | 系统 Python/DSH Python 缺 python-docx | 使用 DSH 自带 Python，或 `python -m pip install python-docx` |
 | 本地转写失败 / 只用字幕 | 未安装 faster-whisper 或缺模型 | `python -m pip install faster-whisper==1.2.1`；首次会下载 small 模型 |
-| 设置页「检查更新失败」 | 访问不了 GitHub 或公开清单不可用且本机没有该仓库的 git 凭据 | 检查网络；或改用 tgz 手动更新。测试连接：`https://raw.githubusercontent.com/xuleo1126/dsh-course-notes/main/package.json` |
+| 设置页「检查更新失败」 | 访问不了 GitHub 或公开清单不可用且本机没有该仓库的 git 凭据 | 检查网络；或改用 tgz 手动更新。测试连接：`https://raw.githubusercontent.com/xuleo1126/dsh-bilibili-notes/main/package.json` |
 | 旧插件 `dsh-video-coursemap` 仍显示或想启用 | 与 B站笔记功能重复，已不再需要 | 在插件管理中卸载它；不要同时开两个观察器 |
 | 更新后旧进程仍显示旧版本 | DSH 主进程未完全重启 | 退出托盘/全部 DSH 进程后重新打开，再刷新设置页 |

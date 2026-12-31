@@ -1,6 +1,6 @@
 - insert:
-    - id: dsh-course-notes
-      name: 'dsh-course-notes'
+    - id: dsh-bilibili-notes
+      name: 'dsh-bilibili-notes'
       config:
         pollIntervalMs: 8000
         stablePolls: 2

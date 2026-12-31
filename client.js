@@ -1,6 +1,6 @@
 // Client half: a small status and control page in DSH Settings.
 window.__ModuleLoader__.load({
-  id: 'dsh-course-notes',
+  id: 'dsh-bilibili-notes',
   factory(require) {
     const React = require('react');
     const h = React.createElement;
